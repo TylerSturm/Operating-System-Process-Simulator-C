@@ -1,0 +1,28 @@
+CC = gcc
+DEBUG = -g
+CFLAGS = -Wall -std=c99 -pedantic -c $(DEBUG)
+LFLAGS = -Wall -std=c99 -pedantic $(DEBUG)
+
+simulator : OS_simdriver.o simulator.o metadataops.o configops.o stringUtils.o simTimer.o
+	$(CC) $(LFLAGS) OS_simdriver.o simulator.o metadataops.o configops.o stringUtils.o simTimer.o -o Sim04
+
+simdriver.o : OS_simdriver.c OS_simdriver.h
+	$(CC) $(CFLAGS) OS_simdriver.c
+
+simulator.o : simulator.c simulator.h
+	$(CC) $(CFLAGS) simulator.c
+
+metadataops.o : metadataops.c metadataops.h
+	$(CC) $(CFLAGS) metadataops.c
+
+configops.o : configops.c configops.h
+	$(CC) $(CFLAGS) configops.c
+
+stringUtils.o : stringUtils.c stringUtils.h
+	$(CC) $(CFLAGS) stringUtils.c
+
+simTimer.o : simTimer.c simTimer.h
+	$(CC) $(CFLAGS) simTimer.c
+
+clean:
+	\rm *.o Sim04
